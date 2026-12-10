@@ -371,8 +371,10 @@
       btn.classList.toggle("is-paused", !motionOn);
       btn.setAttribute("aria-label", motionOn ? "Pausar las animaciones" : "Reanudar las animaciones");
       btn.setAttribute("aria-pressed", String(!motionOn));
-      if (motionOn) { heroPulse.start(); pulse.start(); }
-      else { heroPulse.stop(); pulse.stop(); pulse.render(); }
+
+    const cv = document.getElementById("pulse-canvas");
+    if (!cv) return { start() {}, stop() {} };
+    const ctx = cv.getContext("2d");
     }
     btn.addEventListener("click", () => { motionOn = !motionOn; apply(); });
     apply();
